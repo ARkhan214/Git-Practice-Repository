@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mdrahimkhan.gitpracticeproject.databinding.ActivityMainBinding
+import com.mdrahimkhan.gitpracticeproject.databinding.ActivityNewBinding
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,10 +28,18 @@ class MainActivity : AppCompatActivity() {
         binding.btnNextActivity.setOnClickListener {
             navigateHome()
         }
+        binding.btnNextActivity1.setOnClickListener {
+            navigateToNewActivity()
+        }
     }
 
     fun navigateHome(){
         val intent = Intent(this, HomeActivity::class.java)
+        startActivity(intent)
+    }
+
+    fun navigateToNewActivity(){
+        val intent = Intent(this, ActivityNewBinding::class.java)
         startActivity(intent)
     }
 }
